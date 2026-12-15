@@ -27,17 +27,27 @@ Tema de bloques (Full Site Editing, `theme.json` v3) a medida para **cerrajerosc
 
 ## Resultado de las pruebas (local)
 
-Lighthouse 12 (móvil, throttling simulado) sobre WordPress 6.7-alpha + SQLite con el servidor de PHP y compresión gzip: **100 / 100 / 100 / 100** (rendimiento, accesibilidad, buenas prácticas y SEO) en Inicio, páginas de servicio, Quiénes Somos, Contacto, Blog y artículo. En producción el resultado depende también del hosting: activa **gzip o Brotli** y **caché de navegador** larga para `/wp-content/themes/cerrajeros-chueca/assets/`, y usa una caché de página.
+Lighthouse 12 (móvil, throttling simulado) sobre WordPress 6.7-alpha + SQLite con el servidor de PHP y gzip, con las ilustraciones definitivas: accesibilidad, buenas prácticas y SEO **100** en todas las páginas; rendimiento **100** en los 4 servicios y el Blog, **99** en Contacto y Quiénes Somos y **98** en la Home (el servidor de pruebas tiene un TTFB de ~450 ms). En producción el resultado depende también del hosting: activa **gzip o Brotli** y **caché de navegador** larga para `/wp-content/themes/cerrajeros-chueca/assets/`, y usa una caché de página.
 
-## Ilustraciones
+## Ilustraciones y logotipo
 
-Las 7 imágenes de `assets/img/` son **provisionales** (generadas con `tools/placeholders.py`). Para sustituirlas por las ilustraciones definitivas del Oso Cerrajero:
+| Archivo | Ilustración | Uso |
+| :--- | :--- | :--- |
+| `hero-oso-cerrajero-chueca` (1200×1200) | Oso con chaleco, bombín y llavero en una calle de Chueca | Hero de la Home y 404 |
+| `servicio-apertura-puertas` (1200×900) | Apertura de la puerta de una vivienda en el portal, con un vecino | Tarjeta + cabecera de Apertura |
+| `servicio-cambio-cerradura` (1200×900) | Ajuste del bombín y el escudo de una puerta de finca | Tarjeta + cabecera de Cambio de cerraduras |
+| `servicio-cerrojos-antibumping` (1200×900) | Primer plano de un cerrojo FAC en puerta de madera | Tarjeta + cabecera de Cerrojos |
+| `servicio-cierres-metalicos` (1200×900) | Reparación del candado de la persiana de una galería | Tarjeta + cabecera de Cierres metálicos |
+| `quienes-somos-chueca` (1200×900) | Taller con mandil verde y calibre | Cabecera de Quiénes Somos |
+| `contacto-urgencias-chueca` (1200×900) | Coche azul con luz de aviso por una calle de Chueca | Cabecera de Contacto |
+
+Cada imagen tiene variantes `-600`, `-680` y `-800` para el `srcset` (WebP calidad 85). Para sustituir una:
 
 ```bash
-python3 tools/optimizar-imagenes.py ruta/al/original.png hero-oso-cerrajero-chueca
+python3 tools/optimizar-imagenes.py ruta/al/original.png servicio-apertura-puertas
 ```
 
-El script recorta al formato del tema (Hero 1200×1000, resto 1200×800) y genera `nombre.webp` y `nombre-600.webp` en calidad 85.
+**Logotipo:** llavero «CHUECA» con fondo transparente (`logo-llavero-chueca-112.webp` en la cabecera, `-192` en el pie, `-512.png` en el JSON-LD) y favicons `favicon-32.png` / `favicon-180.png` (se usan si no hay «Icono del sitio» en WordPress).
 
 ## Desarrollo del CSS
 
@@ -54,6 +64,7 @@ npx esbuild assets/css/src/main.css --minify --outfile=assets/css/main.css
 ## Pendiente de validar por el cliente
 
 * Compromisos comerciales del texto: llegada «~15 min», disponibilidad 24h/365 y festivos, marcas FAC y Lince.
+* Rótulo de la galería en `servicio-cierres-metalicos`: el texto del cartel («CPIN ROOAN») no significa nada; conviene retocarlo o regenerar la ilustración.
 * Mapa: es un **esquema sin escala**; la posición de calles interiores y plazas es aproximada.
 * Páginas legales: los enlaces del footer apuntan a `#` según la especificación.
 

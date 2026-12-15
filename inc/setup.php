@@ -83,7 +83,8 @@ add_action(
 		}
 		echo '<meta name="theme-color" content="#1F4E5F">' . "\n";
 		if ( ! has_site_icon() ) {
-			printf( '<link rel="icon" href="%s" type="image/svg+xml">' . "\n", esc_url( get_theme_file_uri( 'assets/img/logo-oso-cerrajero.svg' ) ) );
+			printf( '<link rel="icon" href="%s" sizes="32x32" type="image/png">' . "\n", esc_url( get_theme_file_uri( 'assets/img/favicon-32.png' ) ) );
+			printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( get_theme_file_uri( 'assets/img/favicon-180.png' ) ) );
 		}
 	},
 	1
@@ -110,9 +111,18 @@ function ccm_optimize_img_tag( $html ) {
 					$p->set_attribute( 'width', (string) $w );
 					$p->set_attribute( 'height', (string) $h );
 				}
-				if ( ! $p->get_attribute( 'srcset' ) && is_readable( CCM_DIR . '/assets/img/' . $m[1] . '-600.webp' ) ) {
-					$p->set_attribute( 'srcset', ccm_img_url( $m[1], true ) . ' 600w, ' . ccm_img_url( $m[1] ) . ' ' . $w . 'w' );
-					$p->set_attribute( 'sizes', $hero ? '(min-width: 960px) 540px, 100vw' : '(min-width: 960px) 380px, 100vw' );
+				if ( ! $p->get_attribute( 'srcset' ) ) {
+					$set = array();
+					foreach ( array( 600, 680, 800 ) as $vw ) {
+						if ( is_readable( CCM_DIR . '/assets/img/' . $m[1] . '-' . $vw . '.webp' ) ) {
+							$set[] = get_theme_file_uri( 'assets/img/' . $m[1] . '-' . $vw . '.webp' ) . ' ' . $vw . 'w';
+						}
+					}
+					if ( $set ) {
+						$set[] = ccm_img_url( $m[1] ) . ' ' . $w . 'w';
+						$p->set_attribute( 'srcset', implode( ', ', $set ) );
+						$p->set_attribute( 'sizes', $hero ? '(min-width: 1240px) 535px, (min-width: 900px) 42vw, calc(100vw - 40px)' : '(min-width: 1100px) 260px, (min-width: 700px) 45vw, calc(100vw - 72px)' );
+					}
 				}
 			}
 		}
@@ -148,8 +158,16 @@ add_filter(
 
 add_filter(
 	'render_block_core/post-featured-image',
-	function ( $html ) {
+	function ( $html, $block ) {
+		if ( str_contains( $block['attrs']['className'] ?? '', 'ccm-hero-img' ) ) {
+			$p = new WP_HTML_Tag_Processor( $html );
+			if ( $p->next_tag( 'img' ) ) {
+				$p->add_class( 'ccm-hero-img' );
+			}
+			$html = $p->get_updated_html();
+		}
 		return ccm_optimize_img_tag( $html );
 	},
-	20
+	20,
+	2
 );

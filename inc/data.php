@@ -20,13 +20,13 @@ const CCM_LEGAL_SLUGS = array( 'aviso-legal', 'politica-de-privacidad', 'politic
  */
 function ccm_images() {
 	return array(
-		'hero-oso-cerrajero-chueca'     => array( 1200, 1000, 'El Oso Maestro Cerrajero con chaleco azul petróleo y llavero de latón en una calle de Chueca con balcones de hierro forjado' ),
-		'servicio-apertura-puertas'     => array( 1200, 800, 'El Oso Cerrajero abriendo sin daños una puerta de madera maciza de una finca madrileña con ganzúas finas' ),
-		'servicio-cambio-cerradura'     => array( 1200, 800, 'El Oso Cerrajero instalando un bombín europeo de latón con escudo protector en una puerta de vivienda de Chueca' ),
-		'servicio-cerrojos-antibumping' => array( 1200, 800, 'El Oso Cerrajero ajustando un cerrojo suplementario antibumping en el interior de una puerta residencial' ),
-		'servicio-cierres-metalicos'    => array( 1200, 800, 'El Oso Cerrajero frente a una tienda de Chueca con la persiana metálica reparada y subida' ),
-		'quienes-somos-chueca'          => array( 1200, 800, 'El Oso Cerrajero en su taller a pie de calle rodeado de llaves, calibres de latón y bocetos de cerraduras' ),
-		'contacto-urgencias-chueca'     => array( 1200, 800, 'El Oso Cerrajero atendiendo una llamada urgente con su caja de herramientas coral' ),
+		'hero-oso-cerrajero-chueca'     => array( 1200, 1200, 'El Oso Maestro Cerrajero con chaleco azul petróleo, cinturón de herramientas y llavero de colores, sosteniendo un bombín y una llave en una calle de Chueca con balcones de hierro forjado' ),
+		'servicio-apertura-puertas'     => array( 1200, 900, 'El Oso Cerrajero abriendo la puerta de madera de una vivienda en el portal de una finca mientras un vecino espera con la bolsa de la compra' ),
+		'servicio-cambio-cerradura'     => array( 1200, 900, 'El Oso Cerrajero ajustando con un destornillador el bombín de latón y el escudo de una puerta de madera de una finca de Chueca' ),
+		'servicio-cerrojos-antibumping' => array( 1200, 900, 'Primer plano del Oso Cerrajero probando la llave de un cerrojo de seguridad FAC montado en una puerta de madera' ),
+		'servicio-cierres-metalicos'    => array( 1200, 900, 'El Oso Cerrajero reparando el candado de la persiana metálica de una galería de arte en una calle de Chueca' ),
+		'quienes-somos-chueca'          => array( 1200, 900, 'El Oso Cerrajero con mandil verde midiendo un bombín con un calibre en su taller, rodeado de herramientas y llaves' ),
+		'contacto-urgencias-chueca'     => array( 1200, 900, 'El Oso Cerrajero conduciendo un coche azul con luz de aviso por una calle de Chueca para atender una urgencia' ),
 	);
 }
 
@@ -155,7 +155,13 @@ function ccm_tel_href() {
 	return 'tel:' . CCM_PHONE_E164;
 }
 
-/** SVG del logotipo (oso cerrajero / ojo de cerradura + llavero de 5 anillas). */
-function ccm_logo_svg() {
-	return '<svg class="ccm-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="9" fill="#FAF8F5"/><circle cx="11.5" cy="10.5" r="4.6" fill="#1F4E5F"/><circle cx="28.5" cy="10.5" r="4.6" fill="#1F4E5F"/><circle cx="11.5" cy="10.5" r="2" fill="#D99B26"/><circle cx="28.5" cy="10.5" r="2" fill="#D99B26"/><circle cx="20" cy="18.5" r="10" fill="#1F4E5F"/><circle cx="20" cy="16.6" r="2.9" fill="#D99B26"/><path d="M18.5 18.2h3l1 6.3h-5z" fill="#D99B26"/><path d="M20 28.5v2.6" stroke="#1A1D20" stroke-width="1.2"/><g fill="none" stroke-width="1.5"><circle cx="12" cy="34" r="2.4" stroke="#D95D48"/><circle cx="16" cy="34" r="2.4" stroke="#D99B26"/><circle cx="20" cy="34" r="2.4" stroke="#5E8C6A"/><circle cx="24" cy="34" r="2.4" stroke="#1F4E5F"/><circle cx="28" cy="34" r="2.4" stroke="#6B4C6E"/></g></svg>';
+/**
+ * Logotipo: llavero de latón con las 5 llaves esmaltadas «CHUECA».
+ *
+ * @param int  $size Tamaño mostrado en px.
+ * @param bool $lazy Carga diferida (footer).
+ */
+function ccm_logo_img( $size = 56, $lazy = false ) {
+	$src = $size > 56 ? 192 : 112;
+	return '<img class="ccm-logo-img" src="' . esc_url( get_theme_file_uri( 'assets/img/logo-llavero-chueca-' . $src . '.webp' ) ) . '" width="' . (int) $size . '" height="' . (int) $size . '" alt="" decoding="async"' . ( $lazy ? ' loading="lazy"' : '' ) . '>';
 }

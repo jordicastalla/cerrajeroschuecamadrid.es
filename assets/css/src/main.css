@@ -71,7 +71,7 @@
 .ccm-footer__in{display:grid;gap:2rem;padding:3rem var(--pad-x) 1.5rem}
 @media (min-width:800px){.ccm-footer__in{grid-template-columns:2fr 1fr 1fr}}
 .ccm-footer a{color:#fff}
-.ccm-footer .ccm-brand{margin-bottom:1rem}
+.ccm-footer .ccm-brand{margin-bottom:1rem}.ccm-footer .ccm-logo-img{width:96px;height:96px}
 .ccm-footer .ccm-nap{background:transparent;color:inherit;border-color:rgba(255,255,255,.35);box-shadow:none}
 .ccm-footer .ccm-nap a,.ccm-footer .ccm-nap__name{color:#fff}
 .footer-heading{font-family:var(--serif);font-weight:700;font-size:1.1rem;color:#fff;margin-bottom:.75rem;padding-bottom:.4rem;border-bottom:2px solid var(--c-ochre);display:inline-block}

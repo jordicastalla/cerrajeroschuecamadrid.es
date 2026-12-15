@@ -113,7 +113,7 @@ function ccm_render_header_nav() {
 		$sub .= '<li>' . $link( '/' . $slug . '/', esc_html( $s[0] ) . ' en Chueca' ) . '</li>';
 	}
 	$html  = '<div class="ccm-nav"><div class="ccm-nav__in">';
-	$html .= '<a class="ccm-brand" href="' . esc_url( home_url( '/' ) ) . '">' . ccm_logo_svg() . '<span class="ccm-brand__name">Cerrajeros Chueca<span class="ccm-brand__sub">Madrid · 24h</span></span></a>';
+	$html .= '<a class="ccm-brand" href="' . esc_url( home_url( '/' ) ) . '">' . ccm_logo_img( 56 ) . '<span class="ccm-brand__name">Cerrajeros Chueca<span class="ccm-brand__sub">Madrid · 24h</span></span></a>';
 	$html .= '<button class="ccm-menu-btn" type="button" popovertarget="ccm-menu" aria-controls="ccm-menu"><span class="ccm-burger" aria-hidden="true"></span>Menú</button>';
 	$html .= '<nav class="ccm-menu-wrap" aria-label="Principal"><ul id="ccm-menu" class="ccm-menu" popover>';
 	$html .= '<li>' . $link( '/', 'Inicio' ) . '</li>';

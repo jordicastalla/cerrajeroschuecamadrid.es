@@ -13,7 +13,7 @@ foreach ( ccm_services() as $ccm_slug => $ccm_s ) {
 <!-- wp:group {"className":"ccm-footer__in"} -->
 <div class="wp-block-group ccm-footer__in"><!-- wp:group {"className":"ccm-footer__col ccm-footer__brand"} -->
 <div class="wp-block-group ccm-footer__col ccm-footer__brand"><!-- wp:html -->
-<a class="ccm-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo ccm_logo_svg(); // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="ccm-brand__name">Cerrajeros Chueca<span class="ccm-brand__sub">Puertas abiertas en Chueca</span></span></a>
+<a class="ccm-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo ccm_logo_img( 96, true ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="ccm-brand__name">Cerrajeros Chueca<span class="ccm-brand__sub">Puertas abiertas en Chueca</span></span></a>
 <!-- /wp:html -->
 
 <!-- wp:pattern {"slug":"ccm/nap-contacto"} /--></div>

@@ -15,9 +15,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 /* Navegación */
 .ccm-header{position:sticky;top:0;z-index:100}
 .ccm-nav{background:var(--c-petrol);color:var(--c-white);border-bottom:var(--line)}
-.ccm-nav__in{display:flex;align-items:center;gap:1rem;min-height:64px;padding:.5rem var(--pad-x)}
+.ccm-nav__in{display:flex;align-items:center;gap:1rem;min-height:68px;padding:.5rem var(--pad-x)}
 .ccm-brand{display:inline-flex;align-items:center;gap:.6rem;color:inherit;text-decoration:none;margin-right:auto}
-.ccm-logo-svg{flex:0 0 40px;width:40px;height:40px}
+.ccm-logo-img{flex:0 0 auto;width:56px;height:56px;margin-block:-.25rem}
 .ccm-brand__name{display:flex;flex-direction:column;font-family:var(--serif);font-weight:600;font-size:1.1rem;line-height:1.1}
 .ccm-brand__sub{font-family:inherit;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
 .ccm-menu-wrap{display:contents}

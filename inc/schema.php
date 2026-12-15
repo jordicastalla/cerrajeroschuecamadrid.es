@@ -67,7 +67,12 @@ function ccm_locksmith_node() {
 			'width'  => $images['hero-oso-cerrajero-chueca'][0],
 			'height' => $images['hero-oso-cerrajero-chueca'][1],
 		),
-		'logo'                      => get_theme_file_uri( 'assets/img/logo-oso-cerrajero.svg' ),
+		'logo'                      => array(
+			'@type'  => 'ImageObject',
+			'url'    => get_theme_file_uri( 'assets/img/logo-llavero-chueca-512.png' ),
+			'width'  => 512,
+			'height' => 512,
+		),
 		'address'                   => array(
 			'@type'           => 'PostalAddress',
 			'addressLocality' => 'Madrid',
