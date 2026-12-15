@@ -11,6 +11,8 @@ SIZES = {
     'servicio-cierres-metalicos': (1200, 900),
     'quienes-somos-chueca': (1200, 900),
     'contacto-urgencias-chueca': (1200, 900),
+    'urgencias-coche-chueca': (1200, 900),
+    'error-404-oso-puerta': (1200, 900),
 }
 src, name = sys.argv[1], sys.argv[2]
 w, h = SIZES[name]

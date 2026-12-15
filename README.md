@@ -33,13 +33,15 @@ Lighthouse 12 (móvil, throttling simulado) sobre WordPress 6.7-alpha + SQLite c
 
 | Archivo | Ilustración | Uso |
 | :--- | :--- | :--- |
-| `hero-oso-cerrajero-chueca` (1200×1200) | Oso con chaleco, bombín y llavero en una calle de Chueca | Hero de la Home y 404 |
+| `hero-oso-cerrajero-chueca` (1200×1200) | Oso con chaleco, bombín y llavero en una calle de Chueca | Hero de la Home |
 | `servicio-apertura-puertas` (1200×900) | Apertura de la puerta de una vivienda en el portal, con un vecino | Tarjeta + cabecera de Apertura |
 | `servicio-cambio-cerradura` (1200×900) | Ajuste del bombín y el escudo de una puerta de finca | Tarjeta + cabecera de Cambio de cerraduras |
 | `servicio-cerrojos-antibumping` (1200×900) | Primer plano de un cerrojo FAC en puerta de madera | Tarjeta + cabecera de Cerrojos |
 | `servicio-cierres-metalicos` (1200×900) | Reparación del candado de la persiana de una galería | Tarjeta + cabecera de Cierres metálicos |
 | `quienes-somos-chueca` (1200×900) | Taller con mandil verde y calibre | Cabecera de Quiénes Somos |
-| `contacto-urgencias-chueca` (1200×900) | Coche azul con luz de aviso por una calle de Chueca | Cabecera de Contacto |
+| `contacto-urgencias-chueca` (1200×900) | De noche, con la caja de herramientas coral | Cabecera de Contacto |
+| `urgencias-coche-chueca` (1200×900) | Coche azul con luz de aviso por una calle de Chueca | Bloque de urgencias de la Home |
+| `error-404-oso-puerta` (1200×900) | Rascándose la cabeza ante una puerta de madera | Página 404 |
 
 Cada imagen tiene variantes `-600`, `-680` y `-800` para el `srcset` (WebP calidad 85). Para sustituir una:
 

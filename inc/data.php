@@ -26,7 +26,9 @@ function ccm_images() {
 		'servicio-cerrojos-antibumping' => array( 1200, 900, 'Primer plano del Oso Cerrajero probando la llave de un cerrojo de seguridad FAC montado en una puerta de madera' ),
 		'servicio-cierres-metalicos'    => array( 1200, 900, 'El Oso Cerrajero reparando el candado de la persiana metálica de una galería de arte en una calle de Chueca' ),
 		'quienes-somos-chueca'          => array( 1200, 900, 'El Oso Cerrajero con mandil verde midiendo un bombín con un calibre en su taller, rodeado de herramientas y llaves' ),
-		'contacto-urgencias-chueca'     => array( 1200, 900, 'El Oso Cerrajero conduciendo un coche azul con luz de aviso por una calle de Chueca para atender una urgencia' ),
+		'contacto-urgencias-chueca'     => array( 1200, 900, 'El Oso Cerrajero camina de noche por una calle empedrada de Chueca con su caja de herramientas coral y el llavero en la mano' ),
+		'urgencias-coche-chueca'        => array( 1200, 900, 'El Oso Cerrajero conduce un coche azul con luz de aviso por una calle de Chueca de camino a una urgencia' ),
+		'error-404-oso-puerta'          => array( 1200, 900, 'El Oso Cerrajero se rasca la cabeza mientras prueba una llave en la cerradura de una puerta de madera' ),
 	);
 }
 
@@ -47,7 +49,7 @@ function ccm_pages() {
 			'seo'     => 'Cerrajeros Chueca Madrid 24h · Urgencias · 919 930 817',
 			'desc'    => 'Cerrajeros en Chueca disponibles 24 horas. Llegamos en 15 minutos a cualquier calle del 28004 para aperturas sin daños: 919 930 817.',
 			'img'     => 'hero-oso-cerrajero-chueca',
-			'pattern' => array( 'home-hero', 'home-servicios', 'home-mapa', 'home-diagnostico', 'home-faq', 'cta-urgencia' ),
+			'pattern' => array( 'home-hero', 'home-servicios', 'home-mapa', 'home-diagnostico', 'home-faq', 'home-urgencias' ),
 		),
 		'apertura-puertas-chueca'     => array(
 			'title'   => 'Apertura de Puertas en Chueca',

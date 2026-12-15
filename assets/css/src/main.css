@@ -56,7 +56,9 @@
 /* CTA urgencia + NAP */
 .ccm-cta{background:var(--c-petrol);color:var(--c-white);padding:clamp(2.5rem,6vw,4rem) var(--pad-x);margin-block:0!important;border-bottom:var(--line)}
 .ccm-cta__in{display:grid;gap:2rem;max-width:none!important}
-@media (min-width:900px){.ccm-cta__in{grid-template-columns:3fr 2fr;align-items:center}}
+@media (min-width:900px){.ccm-cta__in{grid-template-columns:3fr 2fr;align-items:center}.ccm-cta--img .ccm-cta__in{grid-template-columns:5fr 6fr;column-gap:3rem}.ccm-cta__in>.ccm-figure{grid-row:1/span 2}}
+.ccm-cta__in>*{margin:0!important}
+.ccm-cta .ccm-figure img{display:block;width:100%;height:auto;border:var(--line);border-radius:4px;box-shadow:6px 6px 0 var(--c-ink)}
 .ccm-cta .eyebrow{color:#F3D9A4}
 .ccm-cta__title{font-family:var(--serif);font-weight:700;font-size:clamp(1.4rem,1rem + 1.6vw,2rem);line-height:1.2;margin:.5rem 0 1.25rem}
 .ccm-cta a{color:var(--c-white)}

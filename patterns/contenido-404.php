@@ -13,7 +13,7 @@ echo ccm_b_hero( // phpcs:ignore WordPress.Security.EscapeOutput
 	'Error 404 · Esta puerta no existe',
 	'Esta página no se abre, pero tu puerta sí',
 	'La dirección que buscas no existe o ha cambiado. Si tienes una urgencia en Chueca, llámanos ahora y un cerrajero del barrio te atiende las 24 horas.',
-	'hero-oso-cerrajero-chueca',
+	'error-404-oso-puerta',
 	array()
 );
 echo ccm_b_section( // phpcs:ignore WordPress.Security.EscapeOutput
